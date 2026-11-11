@@ -1,6 +1,6 @@
 # Datenschutzerklärung — Adaptiv.Push
 
-*Stand: 6. Oktober 2026*
+*Stand: 11. November 2026*
 
 ## Kurzfassung
 
@@ -21,6 +21,9 @@ Funktionen vollständig, und du musst kein Konto anlegen.
 
 - **Trainingsverlauf**: Einheiten, Sätze, Wiederholungen, Tiefenquote,
   Volumenlast, Zeitstempel.
+- **Puls**: Durchschnitt, Spitze und Verlauf einer Einheit und die Spitze je
+  Satz, wenn du mit Apple Watch trainierst (siehe *Apple Watch*). **Nur auf
+  diesem iPhone** — der Puls wird nie mit iCloud abgeglichen.
 - **Messwerte**: Abstände der Tiefenkamera und Bewegungsdaten während eines
   Satzes. Die Messwerte der Sätze legt die App vorübergehend in ihrem
   Zwischenspeicher ab; iOS räumt ihn von selbst auf.
@@ -33,8 +36,10 @@ Diese Daten werden lokal gespeichert.
 Onboarding oder später unter *Profil* —, gleicht Apple die Daten zusätzlich
 mit deiner **privaten** iCloud ab. Abgeglichen werden zwei Dinge:
 
-- **Deine Einheiten** über die private CloudKit-Datenbank.
-- **Dein Profil** — Vorname, Kapazität, Ziel, Körpergewicht, Trainingstage,
+- **Deine Einheiten** über die private CloudKit-Datenbank — **ohne** den Puls
+  und ohne ein Körpergewicht aus Apple Health.
+- **Dein Profil** — Vorname, Kapazität, Ziel, selbst eingetragenes
+  Körpergewicht (eines aus Apple Health bleibt auf diesem iPhone), Trainingstage,
   Übungsvariante und deine Messwerte für Ober- und Unterpunkt — über
   Apples Schlüssel-Wert-Speicher. Damit beginnt das Onboarding auf einem
   neuen Gerät nicht von vorn.
@@ -62,13 +67,65 @@ verlässt das Gerät.**
 ## Apple Health
 
 **Ab Werk ausgeschaltet.** Erst wenn du es einschaltest, fragt die App zwei
-getrennte Berechtigungen an:
+getrennte Berechtigungen an (für den Puls von der Apple Watch fragt sie
+eigens, siehe *Apple Watch*):
 
 - **Lesen**: dein Körpergewicht, um die Last je Wiederholung zu berechnen.
+  Es bleibt **auf diesem iPhone** und wird nie mit iCloud abgeglichen.
 - **Schreiben**: deine Einheiten als Workout.
+
+Trainierst du mit Apple Watch, schreibt die Uhr das Workout mit Puls und
+Energieverbrauch, und das iPhone schreibt für diese Einheit nichts.
 
 Gesundheitsdaten werden **nicht** an den Entwickler oder an Dritte
 übertragen.
+
+## Apple Watch
+
+**Ab Werk ausgeschaltet.** Einschalten kannst du es auf dem Trainingsstart
+oder unter *Profil* → *Apple Watch* (*Puls von der Apple Watch*). Trainierst
+du dann mit Apple Watch, misst die Uhr während der Einheit deinen **Puls**
+und deinen **Energieverbrauch**.
+
+Dafür fragt die App erst, wenn du den Puls einschaltest, nach zwei
+Berechtigungen in Apple Health — auch wenn *Apple Health* in der App
+ausgeschaltet ist:
+
+- **Am iPhone**: deinen Puls lesen und Trainings speichern.
+- **Auf der Uhr** (sobald du die Watch-App öffnest, spätestens beim ersten
+  Training mit Uhr): Puls sowie Aktiv- und Ruheenergie lesen und speichern
+  und Trainings anlegen.
+
+Solange der Puls ausgeschaltet ist, fragt auch die Watch-App nicht.
+
+Was mit den Werten geschieht:
+
+- Die Uhr schickt die Pulswerte an dein iPhone, über Apples Verbindung
+  zwischen Uhr und iPhone. Ein Server des Entwicklers ist nicht beteiligt.
+- Die App speichert zur Einheit **Durchschnitt, Spitze und Verlauf** deines
+  Pulses und die Spitze je Satz. Sie stehen im Verlauf, **nur auf diesem
+  iPhone**: Auch mit eingeschaltetem iCloud-Abgleich gehen sie nicht in
+  iCloud. Auf einem anderen Gerät fehlt der Puls deshalb in der App; im
+  Training in Apple Health steht er weiter.
+- Ist Apple Health eingeschaltet, speichert die Uhr die Einheit als Training
+  in Health (siehe *Apple Health*). Ist es ausgeschaltet, landet nichts in
+  Health; den Puls siehst du trotzdem in der App.
+
+**Dein Puls geht nie an den Entwickler oder an Dritte.** Er ist weder Teil
+der Nutzungsstatistik noch der Datenspende. Unter *Profil* → *Apple Watch*
+schaltest du den Puls wieder aus.
+
+## Käufe und Abo (Adaptiv.Push Pro)
+
+Pro kaufst du als Abo im App Store. Bezahlung, Abrechnung, Testphase und
+Kündigung laufen ausschließlich über dein Apple-Konto; dafür gilt die
+[Datenschutzrichtlinie von Apple](https://www.apple.com/de/legal/privacy/de-ww/).
+Die App fragt bei Apple nur ab, ob ein Abo besteht.
+
+Der Entwickler erhält keine Zahlungsdaten, keinen Namen und keine
+Apple-ID, sondern von Apple nur zusammengefasste Verkaufsberichte ohne
+Bezug zu dir. Käufe sind weder Teil der Nutzungsstatistik noch der
+Datenspende.
 
 ## Nutzungsstatistik (freiwillig)
 
@@ -229,14 +286,20 @@ erledigt ist, es sei denn, eine gesetzliche Aufbewahrungspflicht besteht.
 
 ## Diese Webseite
 
-Diese Seiten liegen bei GitHub Pages (GitHub, Inc., USA). Beim Aufruf
-verarbeitet GitHub technisch notwendige Daten, insbesondere deine
-IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen.
-Rechtsgrundlage ist das berechtigte Interesse an einer sicheren
-Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). GitHub ist nach dem
-EU-US Data Privacy Framework zertifiziert. Die Webseite setzt keine Cookies
-und keine Statistik ein. Mehr dazu im
-[Datenschutzhinweis von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+Diese Seiten liegen bei Netlify (Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA). Solange
+der Umzug läuft, sind sie zusätzlich unter GitHub Pages (GitHub, Inc., USA)
+erreichbar. Beim Aufruf verarbeitet der jeweilige Anbieter technisch
+notwendige Daten, insbesondere deine IP-Adresse, um die Seite auszuliefern
+und vor Missbrauch zu schützen. Rechtsgrundlage ist das berechtigte
+Interesse an einer sicheren Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO).
+Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung. Netlify und GitHub
+sind nach dem EU-US Data Privacy Framework zertifiziert. Mehr dazu in den
+Datenschutzhinweisen von [Netlify](https://www.netlify.com/privacy/) und
+[GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+
+Die Webseite setzt keine Cookies und keine Statistik ein. Schriften und
+Videos liegen auf demselben Server wie die Seite; es werden keine Inhalte
+von fremden Servern nachgeladen.
 
 ## Kinder
 
