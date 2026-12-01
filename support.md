@@ -1,7 +1,7 @@
 # Adaptiv.Push — Hilfe
 
 Fragen, Fehler, Wünsche:
-[adaptiv.push@steffenbastian.de](mailto:adaptiv.push@steffenbastian.de)  
+[adaptiv.push@gmail.com](mailto:adaptiv.push@gmail.com)  
 Antwort in der Regel innerhalb von zwei Werktagen.
 
 ## Häufige Fragen

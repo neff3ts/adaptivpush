@@ -324,7 +324,7 @@ Soweit der Entwickler Daten über dich verarbeitet, hast du das Recht auf
 
 Vieles davon erledigst du selbst: Export des Verlaufs in der App, Löschen
 auf dem Gerät, *Gespendete Daten löschen*. Für alles Weitere:
-[adaptiv.push@steffenbastian.de](mailto:adaptiv.push@steffenbastian.de).
+[adaptiv.push@gmail.com](mailto:adaptiv.push@gmail.com).
 
 Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu
 beschweren (Art. 77 DSGVO), etwa bei der Behörde deines Bundeslands.
@@ -337,7 +337,7 @@ Baden-Württemberg](https://www.baden-wuerttemberg.datenschutz.de).
 Steffen Bastian  
 Bortkelter 7  
 69226 Nussloch  
-E-Mail: [adaptiv.push@steffenbastian.de](mailto:adaptiv.push@steffenbastian.de)
+E-Mail: [adaptiv.push@gmail.com](mailto:adaptiv.push@gmail.com)
 
 Weitere Angaben im [Impressum](impressum).
 

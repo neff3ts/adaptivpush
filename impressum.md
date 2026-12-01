@@ -9,7 +9,7 @@ Deutschland
 
 ## Kontakt
 
-E-Mail: [adaptiv.push@steffenbastian.de](mailto:adaptiv.push@steffenbastian.de)
+E-Mail: [adaptiv.push@gmail.com](mailto:adaptiv.push@gmail.com)
 
 ## Verbraucherstreitbeilegung
 
